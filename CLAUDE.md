@@ -1,12 +1,20 @@
 # Lock In — guide for AI agents (and humans)
 
-Lock In is a cross-platform (macOS + Windows) desktop focus app. It watches
-**content-free** activity signals, computes an explainable focus score, and
-suggests science-based breaks tuned to the user's goal (e.g. a _memory_ goal
-plans around sleep). A small critter sits on screen as a co-work companion.
+Lock In is a cross-platform (macOS + Windows) desktop **study companion for
+university students who are short on time** and want to min-max both studying
+and sleep. It watches **content-free** activity signals, computes an
+explainable focus score, suggests science-based breaks tuned to the study mode
+(exam prep, problem sets, essays, mixed), and tells students when to stop for
+the night because sleep will do more for their grade than another hour. A small
+critter sits on screen as a co-work companion.
 
 **North star:** overall performance beats sustained focus. We protect real
-flow, but we break _before_ performance decays, and sleep is part of the plan.
+flow, break _before_ performance decays, and treat sleep as part of studying,
+not the enemy of it.
+
+**Who we build for:** a student the week before finals, juggling deadlines,
+tempted to pull all-nighters. Design for that person: fast to set up, zero
+guilt, honest about trade-offs, never preachy.
 
 ## Non-negotiables (read before every change)
 
@@ -30,7 +38,7 @@ flow, but we break _before_ performance decays, and sleep is part of the plan.
 
 | Path                      | What lives there                                                          |
 | ------------------------- | ------------------------------------------------------------------------- |
-| `crates/lockin-core`      | Features, focus score, goals, sleep model, break planner (pure Rust)      |
+| `crates/lockin-core`      | Focus score, study modes, sleep model, break planner, study planner (cutoff, day plan, spaced reviews) |
 | `crates/lockin-sensors`   | OS probes → per-minute `ActivityWindow` (feature `os` for real probes)    |
 | `crates/lockin-store`     | Local SQLite, migrations, retention purge, wipe                           |
 | `crates/lockin-telemetry` | Opt-in anonymous bucketed metrics; allowlisted fields                     |
