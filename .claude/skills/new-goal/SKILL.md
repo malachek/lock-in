@@ -1,5 +1,4 @@
 ---
-
 name: new-goal
 description: Add a new study mode (Goal) or break type to the focus engine, with profile parameters, copy, critter behaviour and tests.
 ---

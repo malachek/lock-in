@@ -1,5 +1,4 @@
 ---
-
 name: privacy-guardian
 description: Reviews a diff for privacy regressions. Use proactively on any change touching sensors, store, telemetry, IPC commands, Tauri capabilities, or dependencies.
 tools: Read, Grep, Glob, Bash

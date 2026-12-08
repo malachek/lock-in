@@ -1,5 +1,4 @@
 ---
-
 name: new-adr
 description: Record an architecture or privacy decision as a numbered ADR in docs/adr, and link it from the docs sidebar.
 ---

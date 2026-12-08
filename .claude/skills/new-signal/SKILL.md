@@ -1,5 +1,4 @@
 ---
-
 name: new-signal
 description: Add a new content-free activity signal (e.g. scroll rate, meeting detection) end to end, from OS probe to score, with privacy review.
 ---

@@ -1,5 +1,4 @@
 ---
-
 name: cogsci-reviewer
 description: Reviews changes to the focus engine (score, planner, goals, sleep) for scientific grounding and user wellbeing. Use on any change under crates/lockin-core or docs/engine.
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch

@@ -1,5 +1,4 @@
 ---
-
 name: ship-check
 description: Pre-PR gate. Run every check CI runs, the privacy guard, and the right review agents for the diff, then draft the PR description.
 ---
