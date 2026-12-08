@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+apps/desktop/src-tauri/gen/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+.DS_Store
+*.sqlite3*
+.env*
+.claude/settings.local.json
+coverage/

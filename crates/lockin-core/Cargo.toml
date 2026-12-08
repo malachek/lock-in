@@ -1,0 +1,16 @@
+[package]
+name = "lockin-core"
+description = "Pure, OS-free focus engine: features, focus score, break planner, goals, sleep model."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

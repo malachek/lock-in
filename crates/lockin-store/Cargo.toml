@@ -1,0 +1,15 @@
+[package]
+name = "lockin-store"
+description = "Local-only SQLite store with aggressive retention for activity aggregates."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+lockin-core.workspace = true
+rusqlite.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,27 @@
+name: Feature
+description: Something a student should be able to do
+labels: [feature]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: Student story
+      description: "As a student who ..., I want ..., so that ..."
+    validations: { required: true }
+  - type: textarea
+    id: science
+    attributes:
+      label: Why it works
+      description: Evidence or reasoning (cite if possible).
+  - type: dropdown
+    id: data
+    attributes:
+      label: Does it need new data?
+      options: ["No", "Yes, content-free and local only", "Yes, needs a privacy ADR"]
+    validations: { required: true }
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Acceptance criteria an agent can test against.
+    validations: { required: true }

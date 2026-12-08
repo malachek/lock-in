@@ -1,0 +1,26 @@
+[package]
+name = "lockin-desktop"
+description = "Lock In desktop shell (Tauri 2)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "lockin_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+lockin-core.workspace = true
+lockin-sensors = { workspace = true, features = ["os"] }
+lockin-store.workspace = true
+lockin-telemetry.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = ["tray-icon", "macos-private-api"] }
+tauri-plugin-mcp-bridge = "0.13"
+
+[lints]
+workspace = true

@@ -1,0 +1,7 @@
+# Privacy-critical paths always need a human review.
+/crates/lockin-sensors/   @malachek
+/crates/lockin-store/     @malachek
+/crates/lockin-telemetry/ @malachek
+/apps/desktop/src-tauri/capabilities/ @malachek
+/scripts/privacy-check.sh @malachek
+/docs/privacy/            @malachek

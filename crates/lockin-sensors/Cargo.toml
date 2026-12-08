@@ -1,0 +1,21 @@
+[package]
+name = "lockin-sensors"
+description = "OS activity collection -> content-free ActivityWindow aggregates."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+# Real OS probes (idle time + foreground app). Off by default so the crate and
+# its tests build anywhere; the desktop app enables it.
+os = ["dep:user-idle", "dep:active-win-pos-rs"]
+
+[dependencies]
+lockin-core.workspace = true
+serde.workspace = true
+user-idle = { version = "0.6", optional = true }
+active-win-pos-rs = { version = "0.11", optional = true }
+
+[lints]
+workspace = true

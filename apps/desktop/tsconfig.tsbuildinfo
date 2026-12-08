@@ -1,0 +1,1 @@
+{"root":["./src/main.tsx","./src/critter/Critter.tsx","./src/critter/main.tsx","./src/critter/mood.test.ts","./src/critter/mood.ts","./src/dashboard/Dashboard.test.tsx","./src/dashboard/Dashboard.tsx","./src/lib/copy.test.ts","./src/lib/copy.ts","./src/lib/engine.ts","./src/lib/types.ts","./src/lib/useStatus.ts","./vite.config.ts"],"version":"5.9.3"}
