@@ -10,11 +10,25 @@
 
 use lockin_core::{ActivityWindow, AppCategory};
 
+pub mod input;
 pub mod rules;
 #[cfg(feature = "os")]
 pub mod system;
 
+pub use input::InputCounter;
 pub use rules::CategoryRules;
+
+/// Whether keystroke/pointer counts are available on this machine.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum InputAccess {
+    /// Counts are flowing.
+    Granted,
+    /// The OS needs the user to allow it (macOS Input Monitoring).
+    NeedsPermission,
+    /// No counter on this OS (or hooks failed); score uses idle time only.
+    Unsupported,
+}
 
 /// One short (≈1 s) poll of the OS. Transient, in-memory only.
 #[derive(Debug, Clone, Default, PartialEq)]
