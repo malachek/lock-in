@@ -3,6 +3,8 @@ import { moodFor } from "../critter/mood";
 import { breakHowTo, examLabel, formatClock, goalLabel, headline, reasonLabel } from "../lib/copy";
 import { engine } from "../lib/engine";
 import type { Goal, Status } from "../lib/types";
+import { InputPermission, SharingToggle } from "./Privacy";
+import { Schedule } from "./Schedule";
 
 const goals: Goal[] = ["mixed", "memorize", "problem_sets", "writing"];
 
@@ -49,6 +51,8 @@ export function Dashboard({ status, onChange }: { status: Status; onChange: (s: 
         </div>
       </section>
 
+      <InputPermission status={status} onChange={onChange} />
+
       <section className="card">
         <h3>Why this score</h3>
         <Meter label="Engagement" value={status.score.engagement} />
@@ -89,7 +93,10 @@ export function Dashboard({ status, onChange }: { status: Status; onChange: (s: 
         )}
       </section>
 
+      <Schedule status={status} onChange={onChange} />
+
       <footer className="muted">
+        <SharingToggle status={status} onChange={onChange} />
         Everything stays on this device and is deleted automatically.{" "}
         <button type="button" className="link" onClick={() => engine.wipeData().then(onChange)}>
           Delete my data now

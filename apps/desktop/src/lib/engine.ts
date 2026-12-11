@@ -1,6 +1,6 @@
 // Typed bridge to the Rust engine. Falls back to a mock when running in a plain
 // browser (vite dev / tests), so UI work never needs the native shell.
-import type { Exam, Goal, Status } from "./types";
+import type { AnonymousDailyMetrics, Exam, Goal, Status } from "./types";
 
 const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -15,11 +15,31 @@ export const mockStatus: Status = {
   study_cutoff: 22.25,
   exam: { days_until: 5, start_hour: 9 },
   review_days: [0, 1, 3, 4],
+  usual_wake_hour: 8,
+  sleep_need_hours: 8,
+  telemetry_opt_in: false,
+  input_access: "granted",
   demo: true,
 };
 
-async function call<T>(cmd: string, args?: Record<string, unknown>): Promise<T> {
-  if (!isTauri) return mockStatus as T;
+export const mockMetrics: AnonymousDailyMetrics = {
+  schema: 1,
+  app_version: "0.1",
+  os_family: "macos",
+  goal: "memorize",
+  score_decile: 7,
+  active_hours_bucket: 3.5,
+  breaks_suggested_bucket: 2,
+  break_acceptance_pct_bucket: 80,
+  sleep_debt_bucket: 2,
+};
+
+async function call<T>(
+  cmd: string,
+  args?: Record<string, unknown>,
+  mock: unknown = mockStatus,
+): Promise<T> {
+  if (!isTauri) return mock as T;
   const { invoke } = await import("@tauri-apps/api/core");
   return invoke<T>(cmd, args);
 }
@@ -29,6 +49,11 @@ export const engine = {
   setGoal: (goal: Goal) => call<Status>("set_goal", { goal }),
   setExam: (exam: Exam | null) => call<Status>("set_exam", { exam }),
   logSleep: (hours: number) => call<Status>("log_sleep", { hours }),
+  setSchedule: (usualWakeHour: number, sleepNeedHours: number) =>
+    call<Status>("set_schedule", { usualWakeHour, sleepNeedHours }),
+  setTelemetry: (optIn: boolean) => call<Status>("set_telemetry", { optIn }),
+  telemetryPreview: () => call<AnonymousDailyMetrics>("telemetry_preview", undefined, mockMetrics),
+  requestInputAccess: () => call<Status>("request_input_access"),
   startBreak: () => call<Status>("start_break"),
   wipeData: () => call<Status>("wipe_data"),
 };

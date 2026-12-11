@@ -23,5 +23,10 @@ IPC layer falls back to mock data in a plain browser.
 
 ## macOS permissions
 
-Idle time and the foreground app name need no special permission. Input
-_counts_ (roadmap) will need **Input Monitoring**; explain why in onboarding.
+Idle time and the foreground app name need no special permission. Key and
+click _counts_ may need **Input Monitoring**; the dashboard asks only when
+counts aren't flowing (ADR-0004). After granting it, reopen the app.
+
+## Windows
+
+Counts come from low-level input hooks; no prompt is needed.

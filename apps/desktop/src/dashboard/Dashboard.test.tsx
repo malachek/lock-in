@@ -51,4 +51,29 @@ describe("Dashboard", () => {
     expect(screen.getByText("Time to stop for tonight")).toBeTruthy();
     expect(screen.queryByText("Start break")).toBeNull();
   });
+
+  it("asks for input permission only when the OS needs it", () => {
+    render(<Dashboard status={mockStatus} onChange={() => {}} />);
+    expect(screen.queryByText("Count key presses and clicks?")).toBeNull();
+    cleanup();
+    render(
+      <Dashboard
+        status={{ ...mockStatus, input_access: "needs_permission" }}
+        onChange={() => {}}
+      />,
+    );
+    expect(screen.getByText("Count key presses and clicks?")).toBeTruthy();
+  });
+
+  it("shows the exact shared payload on request", async () => {
+    render(<Dashboard status={mockStatus} onChange={() => {}} />);
+    fireEvent.click(screen.getByText("See exactly what's shared"));
+    const pre = await screen.findByLabelText("Shared data preview");
+    expect(pre.textContent).toContain('"score_decile": 7');
+  });
+
+  it("prefills the schedule from saved settings", () => {
+    render(<Dashboard status={mockStatus} onChange={() => {}} />);
+    expect((screen.getByLabelText("Usual wake time") as HTMLInputElement).value).toBe("08:00");
+  });
 });

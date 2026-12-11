@@ -55,3 +55,18 @@ export function examLabel(daysUntil: number): string {
   if (daysUntil === 1) return "Exam tomorrow";
   return `Exam in ${daysUntil} days`;
 }
+
+export const inputAccessCopy = {
+  title: "Count key presses and clicks?",
+  body: "Lock In only counts how many, never which keys or where you click. macOS calls this Input Monitoring. Without it, focus is estimated from idle time alone.",
+  button: "Allow on this Mac",
+  after:
+    "If nothing changed, turn on Lock In in System Settings › Privacy & Security › Input Monitoring, then reopen the app.",
+};
+
+export const telemetryCopy = {
+  label: "Share anonymous daily stats to help tune break timing",
+  detail:
+    "Off by default. One coarse, bucketed record per day. No account, no device ID, no app names, no times.",
+  preview: "See exactly what's shared",
+};

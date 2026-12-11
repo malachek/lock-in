@@ -60,6 +60,7 @@ export default defineConfig({
           { text: "0001 Tauri + Rust stack", link: "/adr/0001-tauri-rust-stack" },
           { text: "0002 Local-only data", link: "/adr/0002-local-only-data" },
           { text: "0003 University students", link: "/adr/0003-student-audience" },
+          { text: "0004 Input counts + settings", link: "/adr/0004-input-counts-and-settings" },
         ],
       },
     ],

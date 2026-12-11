@@ -17,16 +17,29 @@ Every persisted or transmitted field. If it isn't here, it must not exist.
 
 | Field                              | Meaning            |
 | ---------------------------------- | ------------------ |
-| `day`                              | days since epoch   |
-| `avg_score`                        | 0–100              |
+| `day`                              | local study day (before 5 AM counts as the previous day) |
+| `avg_score`                        | 0–100, over active minutes |
 | `active_minutes`                   | minutes with input |
 | `breaks_suggested`, `breaks_taken` | counts             |
 
+## On device: `settings` table (ADR-0004)
+
+One JSON row:
+
+| Field                     | Meaning                                         |
+| ------------------------- | ----------------------------------------------- |
+| `goal`                    | study mode                                      |
+| `usual_wake_hour`         | local clock hour                                |
+| `sleep_need_hours`        | personal sleep need                             |
+| `exam`                    | next exam: study day number + start hour; dropped once past |
+| `sleep_nights`            | logged hours + study day; expire after 14 days  |
+| `telemetry_opt_in`        | bool, default false                             |
+| `telemetry_last_sent_day` | last study day handed to the sink               |
+
 ## In memory only (never persisted)
 
-Foreground app name (for categorising), goal, exam date/time, sleep log,
-wake time. _Roadmap: settings persistence will add goal, wake time, exam and
-sleep hours to a local settings file; update this page when it lands._
+Foreground app name (for categorising). Per-second key-down and click/scroll
+**counts** before they are summed into the minute (never which key or where).
 
 ## Off device (opt-in): `AnonymousDailyMetrics`
 

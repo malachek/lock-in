@@ -80,6 +80,10 @@ pub fn run() {
             commands::set_goal,
             commands::set_exam,
             commands::log_sleep,
+            commands::set_schedule,
+            commands::set_telemetry,
+            commands::telemetry_preview,
+            commands::request_input_access,
             commands::start_break,
             commands::wipe_data,
         ])
