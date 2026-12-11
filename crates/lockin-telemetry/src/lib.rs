@@ -16,6 +16,13 @@ use serde::Serialize;
 
 pub const SCHEMA_VERSION: u8 = 1;
 
+/// Major.minor of this build, e.g. "0.1". Patch is dropped on purpose.
+pub const APP_VERSION: &str = concat!(
+    env!("CARGO_PKG_VERSION_MAJOR"),
+    ".",
+    env!("CARGO_PKG_VERSION_MINOR")
+);
+
 /// Allowlist of serialised field names. Changing this requires a privacy ADR.
 pub const ALLOWED_FIELDS: &[&str] = &[
     "schema",
@@ -35,6 +42,19 @@ pub enum OsFamily {
     Macos,
     Windows,
     Linux,
+}
+
+impl OsFamily {
+    /// The OS this build targets.
+    pub const fn current() -> Self {
+        if cfg!(target_os = "macos") {
+            Self::Macos
+        } else if cfg!(target_os = "windows") {
+            Self::Windows
+        } else {
+            Self::Linux
+        }
+    }
 }
 
 /// One anonymous daily record.
@@ -93,11 +113,24 @@ impl AnonymousDailyMetrics {
     }
 }
 
+/// Whether a finished study `day` should be handed to the sink: only after
+/// opt-in, once per day, and only for days with some studying in them.
+pub fn should_send(
+    opt_in: bool,
+    last_sent_day: Option<i64>,
+    day: i64,
+    active_minutes: u32,
+) -> bool {
+    opt_in && active_minutes > 0 && last_sent_day.is_none_or(|last| day > last)
+}
+
 /// Where metrics go. The app wires an HTTPS sink only after explicit opt-in.
 pub trait TelemetrySink {
     fn send(&mut self, m: &AnonymousDailyMetrics);
 }
 
+/// Default sink: drops everything. Used until the user opts in *and* a
+/// collection endpoint exists (see roadmap v0.4).
 #[derive(Debug, Default)]
 pub struct NoopSink;
 
@@ -143,6 +176,20 @@ mod tests {
         assert_eq!(m.breaks_suggested_bucket, 3);
         assert_eq!(m.break_acceptance_pct_bucket, 80);
         assert_eq!(m.sleep_debt_bucket, 3);
+    }
+
+    #[test]
+    fn sends_once_per_day_only_after_opt_in() {
+        assert!(!should_send(false, None, 10, 60));
+        assert!(!should_send(true, None, 10, 0));
+        assert!(should_send(true, None, 10, 60));
+        assert!(should_send(true, Some(9), 10, 60));
+        assert!(!should_send(true, Some(10), 10, 60));
+    }
+
+    #[test]
+    fn version_is_major_minor_only() {
+        assert_eq!(APP_VERSION.split('.').count(), 2);
     }
 
     #[test]

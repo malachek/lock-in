@@ -14,10 +14,15 @@ for crate in reqwest ureq hyper surf isahc attohttpc; do
 done
 
 # 2. No screen capture / keylogging-content crates anywhere.
-for crate in screenshots xcap scrap captrs rdev-keys device_query; do
+for crate in screenshots xcap scrap captrs rdev device_query willhook inputbot; do
   hits=$(grep -rlE "^\s*$crate\s*=" --include Cargo.toml . | grep -v '/target/' || true)
   [ -n "$hits" ] && err "content-capture crate '$crate' found: $hits"
 done
+
+# 2b. Input code may count events but never read which key or where (ADR-0004).
+if grep -rnE "KBDLLHOOKSTRUCT|MSLLHOOKSTRUCT|CGEventTapCreate|CGEventGetIntegerValueField|KeyboardGetUnicodeString|\*\s*lparam|lparam\s*as\s*\*" crates/lockin-sensors/src ; then
+  err "input code reads event contents; only counts are allowed"
+fi
 
 # 3. Window titles must never be stored or emitted.
 if grep -rnE "\.title\b" crates/lockin-sensors/src crates/lockin-store/src crates/lockin-telemetry/src 2>/dev/null | grep -v '^\s*//' ; then

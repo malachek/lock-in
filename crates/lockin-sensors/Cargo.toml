@@ -9,13 +9,34 @@ license.workspace = true
 default = []
 # Real OS probes (idle time + foreground app). Off by default so the crate and
 # its tests build anywhere; the desktop app enables it.
-os = ["dep:user-idle", "dep:active-win-pos-rs"]
+# Input counts: macOS event counters / Windows low-level hooks (ADR-0004).
+os = [
+  "dep:user-idle",
+  "dep:active-win-pos-rs",
+  "dep:objc2-core-graphics",
+  "dep:windows-sys",
+]
 
 [dependencies]
 lockin-core.workspace = true
 serde.workspace = true
 user-idle = { version = "0.6", optional = true }
 active-win-pos-rs = { version = "0.11", optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-core-graphics = { version = "0.3", optional = true, default-features = false, features = [
+  "std",
+  "CGEvent",
+  "CGEventSource",
+  "CGEventTypes",
+] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.61", optional = true, features = [
+  "Win32_Foundation",
+  "Win32_System_LibraryLoader",
+  "Win32_UI_WindowsAndMessaging",
+] }
 
 [lints]
 workspace = true

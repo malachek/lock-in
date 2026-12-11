@@ -19,6 +19,7 @@
 //!
 //! See `docs/engine/` for the science behind each module.
 
+pub mod clock;
 pub mod features;
 pub mod goals;
 pub mod planner;

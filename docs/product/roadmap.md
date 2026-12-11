@@ -14,11 +14,11 @@ issues using the Feature template.
 ## v0.2 — Usable daily
 
 - [ ] Onboarding: study mode, usual wake time, sleep need, next exam
-- [ ] Persist settings (goal, wake time, exam) locally
-- [ ] Local timezone for clock math (replace UTC placeholder in `engine.rs`)
+- [x] Persist settings (goal, wake time, exam) locally
+- [x] Local timezone for clock math (replace UTC placeholder in `engine.rs`)
 - [ ] Break notifications + "start break" timer with critter animation
 - [ ] Editable app-category rules (which apps count as study)
-- [ ] Input counts via OS hooks (macOS Input Monitoring, Windows hook), with permission UX
+- [x] Input counts via OS hooks (macOS Input Monitoring, Windows hook), with permission UX
 
 ## v0.3 — Plan around exams
 
@@ -30,7 +30,7 @@ issues using the Feature template.
 ## v0.4 — Learn what works for _you_
 
 - [ ] Personal calibration of score weights from break outcomes (on-device)
-- [ ] Opt-in telemetry sink (HTTPS, no IDs) + aggregate dashboard for tuning defaults
+- [ ] Opt-in telemetry sink (HTTPS, no IDs) + aggregate dashboard for tuning defaults (opt-in, daily rollup and payload preview are wired; network sink waits on an endpoint)
 - [ ] Optional AI coach: on-device or privacy-preserving summaries ("you focus best 9–11 AM")
 
 ## Later

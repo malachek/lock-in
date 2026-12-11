@@ -19,6 +19,22 @@ export interface Exam {
   start_hour: number;
 }
 
+/** Whether keystroke/click counts are available (lockin-sensors InputAccess). */
+export type InputAccess = "granted" | "needs_permission" | "unsupported";
+
+/** Exactly what an opted-in daily record contains (lockin-telemetry). */
+export interface AnonymousDailyMetrics {
+  schema: number;
+  app_version: string;
+  os_family: "macos" | "windows" | "linux";
+  goal: Goal;
+  score_decile: number;
+  active_hours_bucket: number;
+  breaks_suggested_bucket: number;
+  break_acceptance_pct_bucket: number;
+  sleep_debt_bucket: number;
+}
+
 export interface FocusScore {
   value: number;
   engagement: number;
@@ -44,5 +60,10 @@ export interface Status {
   exam: Exam | null;
   /** Days from today (0 = today) to review before the exam. */
   review_days: number[];
+  /** Usual wake time, local clock hour. */
+  usual_wake_hour: number;
+  sleep_need_hours: number;
+  telemetry_opt_in: boolean;
+  input_access: InputAccess;
   demo: boolean;
 }

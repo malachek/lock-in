@@ -2294,6 +2294,7 @@ dependencies = [
 name = "lockin-desktop"
 version = "0.1.0"
 dependencies = [
+ "chrono",
  "lockin-core",
  "lockin-sensors",
  "lockin-store",
@@ -2311,8 +2312,10 @@ version = "0.1.0"
 dependencies = [
  "active-win-pos-rs",
  "lockin-core",
+ "objc2-core-graphics",
  "serde",
  "user-idle",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2321,6 +2324,7 @@ version = "0.1.0"
 dependencies = [
  "lockin-core",
  "rusqlite",
+ "serde",
  "serde_json",
  "thiserror 2.0.21",
 ]
